@@ -405,7 +405,9 @@ var music=(function(){
     label();
   }
   function toggle(){
-    if(mode==='aud'){muted=!muted;try{muted?aud.pause():aud.play()}catch(e){}label();return}
+    if(mode==='aud'){
+      if(!started){muted=false;tryAud();return}
+      muted=!muted;try{muted?aud.pause():aud.play()}catch(e){}label();return}
     if(!started){muted=false;start();return}
     muted=!muted;
     master.gain.cancelScheduledValues(ac.currentTime);
