@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Application Wrapped 2026</title>
+<meta name="claude:search" content="Recap di fine anno di un team di lavoro in stile Spotify Wrapped: storie verticali a schermo intero con numeri veri, archetipi, premi scherzosi e foto del team. Si sfoglia con un tocco o con le frecce, con transizioni tra le card e una base musicale generata nel browser. Altri nomi: Team Wrapped, storie del team, recap annuale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500..800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout idea: una sola storia verticale 9:16 centrata, sette palette a pacchetti, una per sezione. */
+:root{--display:'Bricolage Grotesque','Arial Black',Arial,sans-serif;--body:'DM Sans',Arial,sans-serif;--page:#0E0B14;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--page);color-scheme:dark}
+body{font-family:var(--body);display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{position:relative;width:min(100%,calc(100dvh*9/16));aspect-ratio:9/16;max-height:100%;overflow:hidden;container-type:inline-size;background:#14121A;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.s{--u:calc(100cqw/1080);position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--u)*150) calc(var(--u)*88) calc(var(--u)*110);background:var(--bg);color:var(--fg);opacity:0;visibility:hidden;transform:translateX(7%);transition:opacity .55s var(--ease),transform .7s var(--ease),visibility 0s .7s}
+.s.active{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--ease),transform .7s var(--ease),visibility 0s}
+.s.past{transform:translateX(-7%)}
+[data-th=viola]{--bg:#2B1B5E;--fg:#F4F1FF;--a1:#C8F55A;--a2:#FF8A6B;--a3:#C9B8FF;--a4:#F2C94C;--card:rgba(255,255,255,.1)}
+[data-th=petrolio]{--bg:#0B3C49;--fg:#EAF6F4;--a1:#FF8A6B;--a2:#C8F55A;--a3:#F2C94C;--a4:#C9B8FF;--card:rgba(255,255,255,.1)}
+[data-th=senape]{--bg:#F2C94C;--fg:#14121A;--a1:#E8472B;--a2:#2B1B5E;--a3:#0B3C49;--a4:#14121A;--card:rgba(20,18,26,.1)}
+[data-th=nero]{--bg:#14121A;--fg:#F3EFE6;--a1:#F2C94C;--a2:#C9B8FF;--a3:#FF8A6B;--a4:#C8F55A;--card:rgba(255,255,255,.08)}
+[data-th=lime]{--bg:#C8F55A;--fg:#2B1B5E;--a1:#2B1B5E;--a2:#0B3C49;--a3:#2B1B5E;--a4:#0B3C49;--card:rgba(43,27,94,.1)}
+[data-th=corallo]{--bg:#FF8A6B;--fg:#0B3C49;--a1:#14121A;--a2:#2B1B5E;--a3:#0B3C49;--a4:#14121A;--card:rgba(11,60,73,.12)}
+[data-th=lavanda]{--bg:#C9B8FF;--fg:#14121A;--a1:#2B1B5E;--a2:#0B3C49;--a3:#14121A;--a4:#2B1B5E;--card:rgba(20,18,26,.1)}
+.a1{color:var(--a1)}.a2{color:var(--a2)}.a3{color:var(--a3)}.a4{color:var(--a4)}
+.eb{font-size:calc(var(--u)*28);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 calc(var(--u)*40)}
+.t{font-family:var(--display);font-size:calc(var(--u)*96);font-weight:700;line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.h{font-family:var(--display);font-size:calc(var(--u)*220);font-weight:800;line-height:.95;letter-spacing:-.045em;margin:0;font-variant-numeric:tabular-nums}
+.c{font-size:calc(var(--u)*44);line-height:1.28;margin:0}
+.sm{font-size:calc(var(--u)*34);line-height:1.3;margin:0}
+.sp{flex:1}
+.mt{margin-top:calc(var(--u)*36)}
+.r{animation:rise .9s var(--ease) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}.d5{animation-delay:.58s}.d6{animation-delay:.7s}
+@keyframes rise{from{opacity:0;transform:translateY(calc(var(--u)*56))}}
+.s:not(.active) .r,.s:not(.active) .bar,.s:not(.active) .rb,.s:not(.active) .blob{animation:none}
+/* cover */
+.cover-t{font-family:var(--display);font-size:calc(var(--u)*210);font-weight:800;line-height:.93;letter-spacing:-.045em;margin:0}
+.blob{position:absolute;border-radius:50%;animation:float 7s ease-in-out infinite alternate}
+.b1{width:calc(var(--u)*660);height:calc(var(--u)*660);background:#C8F55A;right:calc(var(--u)*-230);top:calc(var(--u)*1000)}
+.b2{width:calc(var(--u)*400);height:calc(var(--u)*400);background:#FF8A6B;left:calc(var(--u)*-160);top:calc(var(--u)*1230);animation-delay:-3s}
+@keyframes float{to{transform:translateY(calc(var(--u)*-40)) scale(1.04)}}
+.faces-s{display:flex;gap:calc(var(--u)*8);position:relative}
+.faces-s img{width:calc(var(--u)*76);height:calc(var(--u)*76);border-radius:50%;object-fit:cover}
+.hint{margin:calc(var(--u)*28) 0 0;font-size:calc(var(--u)*28);font-weight:500;opacity:.8;position:relative}
+/* stats */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*24)}
+.stat{background:var(--card);border-radius:calc(var(--u)*36);padding:calc(var(--u)*36)}
+.stat .n{font-family:var(--display);font-size:calc(var(--u)*100);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+.stat .l{font-size:calc(var(--u)*32);line-height:1.25;margin:calc(var(--u)*10) 0 0}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:calc(var(--u)*8);height:calc(var(--u)*780)}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.col .v{font-size:calc(var(--u)*24);font-weight:700;margin:0 0 calc(var(--u)*8);font-variant-numeric:tabular-nums}
+.bar{width:100%;height:calc(var(--u)*var(--h));background:var(--a4);border-radius:calc(var(--u)*18) calc(var(--u)*18) 0 0;transform-origin:bottom;animation:grow 1s var(--ease) both;animation-delay:calc(var(--i)*60ms + .2s)}
+.bar.pk{background:var(--a1)}.bar.lo{opacity:.35}
+@keyframes grow{from{transform:scaleY(.04)}}
+.col .m{font-size:calc(var(--u)*26);font-weight:700;margin:calc(var(--u)*12) 0 0}
+/* ranking */
+.row{margin-bottom:calc(var(--u)*50)}
+.rn{font-size:calc(var(--u)*38);font-weight:700;margin:0 0 calc(var(--u)*14);line-height:1.2}
+.rw{display:flex;align-items:center;gap:calc(var(--u)*20)}
+.rb{height:calc(var(--u)*44);border-radius:calc(var(--u)*22);background:var(--a1);transform-origin:left;animation:growx 1s var(--ease) both;animation-delay:calc(var(--i)*90ms + .3s)}
+@keyframes growx{from{transform:scaleX(.03)}}
+.rv{font-size:calc(var(--u)*34);font-weight:700;margin:0;white-space:nowrap;color:var(--a2);font-variant-numeric:tabular-nums}
+/* eras */
+.era{border-radius:calc(var(--u)*40);background:#14121A;color:#F3EFE6;padding:calc(var(--u)*56) calc(var(--u)*52);margin-bottom:calc(var(--u)*30)}
+.era .em{font-size:calc(var(--u)*26);letter-spacing:.12em;text-transform:uppercase;color:#F2C94C;font-weight:700;margin:0 0 calc(var(--u)*10)}
+.era .en{font-family:var(--display);font-size:calc(var(--u)*84);font-weight:700;letter-spacing:-.03em;margin:0;line-height:1.05}
+.era .ev{font-size:calc(var(--u)*40);line-height:1.3;margin:calc(var(--u)*12) 0 0}
+.era b{color:#C8F55A}
+/* people */
+.arch{display:flex;align-items:center;gap:calc(var(--u)*44);margin-bottom:calc(var(--u)*46)}
+.arch img{width:calc(var(--u)*250);height:calc(var(--u)*250);border-radius:50%;object-fit:cover;flex:none}
+.arch .an{font-family:var(--display);font-size:calc(var(--u)*66);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0}
+.arch .an.m{font-size:calc(var(--u)*56)}
+.who{font-size:calc(var(--u)*26);letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin:calc(var(--u)*8) 0 calc(var(--u)*12)}
+.arch .ev{font-size:calc(var(--u)*37);line-height:1.3;margin:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*44) calc(var(--u)*36)}
+.mini img{width:calc(var(--u)*170);height:calc(var(--u)*170);border-radius:50%;object-fit:cover;margin-bottom:calc(var(--u)*18)}
+.mini .an{font-family:var(--display);font-size:calc(var(--u)*52);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0}
+.mini .who{font-size:calc(var(--u)*24);letter-spacing:.08em}
+.mini .ev{font-size:calc(var(--u)*32);line-height:1.3;margin:0}
+/* zero senso & mood */
+.zs{margin-bottom:calc(var(--u)*64)}
+.zn{font-family:var(--display);font-size:calc(var(--u)*220);font-weight:800;line-height:1;letter-spacing:-.045em;margin:0;font-variant-numeric:tabular-nums}
+.zl{font-size:calc(var(--u)*42);line-height:1.3;margin:calc(var(--u)*8) 0 0}
+.adj{font-family:var(--display);font-size:calc(var(--u)*156);font-weight:800;letter-spacing:-.045em;line-height:1;margin:0}
+.adjl{font-size:calc(var(--u)*40);line-height:1.3;margin:calc(var(--u)*12) 0 calc(var(--u)*54)}
+.pill{display:inline-block;font-size:calc(var(--u)*26);font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:calc(var(--u)*3) solid currentColor;border-radius:999px;padding:calc(var(--u)*12) calc(var(--u)*28)}
+.faces{display:flex;flex-wrap:wrap;gap:calc(var(--u)*16)}
+.faces img{width:calc(var(--u)*130);height:calc(var(--u)*130);border-radius:50%;object-fit:cover}
+.btn{font:inherit;font-weight:700;font-size:calc(var(--u)*32);color:var(--bg);background:var(--a1);border:0;border-radius:999px;padding:calc(var(--u)*22) calc(var(--u)*44);cursor:pointer}
+.btn:focus-visible,.mute:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hl{background:#14121A;color:#F3EFE6;border-radius:calc(var(--u)*40);padding:calc(var(--u)*40) calc(var(--u)*48);margin-top:calc(var(--u)*36)}
+.hlk{font-size:calc(var(--u)*26);letter-spacing:.12em;text-transform:uppercase;color:#F2C94C;font-weight:700;margin:0 0 calc(var(--u)*10)}
+.hlt{font-size:calc(var(--u)*40);line-height:1.3;margin:0}.hlt b{color:#F2C94C}
+.row.t10{margin-bottom:calc(var(--u)*22)}.t10 .rn{font-size:calc(var(--u)*30);margin:0 0 calc(var(--u)*10)}.t10 .rb{height:calc(var(--u)*30);border-radius:calc(var(--u)*15)}.t10 .rv{font-size:calc(var(--u)*30)}
+.arch.a4{gap:calc(var(--u)*36);margin-bottom:calc(var(--u)*36)}.arch.a4 img{width:calc(var(--u)*200);height:calc(var(--u)*200)}.arch.a4 .who{font-size:calc(var(--u)*22);margin:calc(var(--u)*6) 0 calc(var(--u)*8)}.arch.a4 .ev{font-size:calc(var(--u)*32)}
+.fin .stat{padding:calc(var(--u)*28) calc(var(--u)*32)}.fin .stat .n{font-size:calc(var(--u)*80)}.fin .stat .l{font-size:calc(var(--u)*28)}
+.fin .faces{gap:calc(var(--u)*12)}.fin .faces img{width:calc(var(--u)*104);height:calc(var(--u)*104)}
+.fsign{font-family:var(--display);font-weight:800;font-size:calc(var(--u)*60);color:var(--a1);margin:0}
+.shr{display:flex;gap:calc(var(--u)*16);margin-top:calc(var(--u)*28);flex-wrap:wrap}
+a.btn{text-decoration:none;display:inline-block}
+.btn.gh{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 calc(var(--u)*3) currentColor}
+.toast{margin:calc(var(--u)*18) 0 0;font-size:calc(var(--u)*30);font-weight:700;min-height:calc(var(--u)*40);color:var(--a1)}
+#ytbox{position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none;z-index:-1;overflow:hidden}
+.tools{position:absolute;z-index:6;top:calc(100cqw/1080*84);left:calc(100cqw/1080*40);display:flex;gap:calc(100cqw/1080*12)}
+.tools .mute{position:static;text-decoration:none}
+.toast.gt{position:absolute;left:0;right:0;bottom:calc(100cqw/1080*40);text-align:center;margin:0;z-index:7;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+/* chrome */
+.prog{position:absolute;z-index:5;top:calc(100cqw/1080*56);left:calc(100cqw/1080*40);right:calc(100cqw/1080*40);display:flex;gap:calc(100cqw/1080*8);pointer-events:none}
+.seg{flex:1;height:calc(100cqw/1080*8);border-radius:9px;background:rgba(128,128,128,.45);overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.mute{position:absolute;z-index:6;top:calc(100cqw/1080*84);right:calc(100cqw/1080*40);display:flex;align-items:center;gap:calc(100cqw/1080*12);font:inherit;font-weight:700;font-size:calc(100cqw/1080*26);color:#fff;background:rgba(20,18,26,.72);border:0;border-radius:999px;padding:calc(100cqw/1080*12) calc(100cqw/1080*24);cursor:pointer;backdrop-filter:blur(6px)}
+.mute svg{width:calc(100cqw/1080*34);height:calc(100cqw/1080*34)}
+</style>
+
+<main class="stage" id="stage" aria-label="Storie del team">
+<div class="prog" id="prog" aria-hidden="true"></div>
+<button class="mute" id="mute" type="button" aria-label="Attiva o disattiva la musica" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+<span id="mlabel">Musica</span>
+</button>
+
+<div class="tools"><button class="mute js-share" type="button" aria-label="Condividi questa card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span>Condividi</span></button><a class="mute js-wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Condividi su WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a></div>
+<p class="toast gt" id="toast" role="status" aria-live="polite"></p>
+<section class="s active" id="cover" data-th="viola" data-d="7000">
+<div class="blob b1"></div><div class="blob b2"></div>
+<p class="eb a1 r">BU IT Application · 2026</p>
+<h1 class="cover-t r d1">Team<br>Wrapped<br><span class="a1">2026</span></h1>
+<p class="c mt r d2">Il nostro anno in 60 secondi.<br>(e anche questo 2026 ce lo siamo tolti dalle palle)</p>
+<div class="sp"></div>
+<div class="faces-s r d3">
+<img src="img/guerra.jpg" alt="Alessio Guerra"><img src="img/russo.jpg" alt="Antonio Russo"><img src="img/rossi.jpg" alt="Claudia Rossi"><img src="img/aiello.jpg" alt="Dario Aiello"><img src="img/piccolo.jpg" alt="Elisa Piccolo"><img src="img/pinelli.jpg" alt="Gianluca Pinelli"><img src="img/nappi.jpg" alt="Giuseppe Nappi"><img src="img/travaglino.jpg" alt="Giuseppe Travaglino"><img src="img/zannelli.jpg" alt="Lorenzo Zannelli"><img src="img/siciliano.jpg" alt="Marco Siciliano"><img src="img/rivieccio.jpg" alt="Tommaso Rivieccio">
+</div>
+<p class="hint r d4">Tocca a destra per avanzare. La musica parte al primo tocco.</p>
+</section>
+
+<section class="s" id="eroe" data-th="petrolio" data-d="7000">
+<p class="eb a1 r">02 · Il numero dell’anno</p>
+<h2 class="h a1 r d1" style="margin-top:calc(var(--u)*60)" data-count="9480">9.480</h2>
+<p class="t r d2" style="margin-top:calc(var(--u)*16)">ore a timesheet</p>
+<p class="c r d3 mt">Undici persone, undici mesi (dicembre si aggiunge a chiusura). Ogni ora ha una commessa e un cliente.</p>
+<div class="sp"></div>
+<div class="grid r d4">
+<div class="stat"><p class="n a1" data-count="91">91</p><p class="l">commesse lavorate</p></div>
+<div class="stat"><p class="n a1" data-count="24">24</p><p class="l">clienti serviti</p></div>
+<div class="stat"><p class="n a1" data-pre="~" data-count="570" data-suf=" k€" style="font-size:calc(var(--u)*84);white-space:nowrap">~570 k€</p><p class="l">fatturato gen–dic</p></div>
+<div class="stat"><p class="n a1" data-count="3009">3.009</p><p class="l">registrazioni a timesheet. Sì, qualcuno le ha inserite tutte.</p></div>
+</div>
+</section>
+
+<section class="s" id="ritmo" data-th="senape" data-d="8000">
+<p class="eb">03 · Il ritmo dell’anno</p>
+<h2 class="t r">Ore al mese</h2>
+<p class="c r d1" style="margin-top:calc(var(--u)*20)">Gennaio al rallentatore, luglio al massimo, agosto a ventilatore.</p>
+<div class="hl r d2"><p class="hlk">Effetto lunedì</p><p class="hlt">Da quando guardiamo le ore insieme ogni lunedì, i numeri sono migliorati: <b>da 801 a 991</b> ore al mese.</p></div>
+<div class="sp"></div>
+<div class="chart" style="height:calc(var(--u)*700)">
+<div class="col"><p class="v">652</p><div class="bar" style="--h:443;--i:0"></div><p class="m">G</p></div>
+<div class="col"><p class="v">868</p><div class="bar" style="--h:590;--i:1"></div><p class="m">F</p></div>
+<div class="col"><p class="v">882</p><div class="bar" style="--h:600;--i:2"></div><p class="m">M</p></div>
+<div class="col"><p class="v">948</p><div class="bar" style="--h:645;--i:3"></div><p class="m">A</p></div>
+<div class="col"><p class="v">902</p><div class="bar" style="--h:613;--i:4"></div><p class="m">M</p></div>
+<div class="col"><p class="v">825</p><div class="bar" style="--h:561;--i:5"></div><p class="m">G</p></div>
+<div class="col"><p class="v">1.059</p><div class="bar pk" style="--h:720;--i:6"></div><p class="m">L</p></div>
+<div class="col"><p class="v">372</p><div class="bar lo" style="--h:253;--i:7"></div><p class="m">A</p></div>
+<div class="col"><p class="v">1.038</p><div class="bar" style="--h:706;--i:8"></div><p class="m">S</p></div>
+<div class="col"><p class="v">968</p><div class="bar" style="--h:658;--i:9"></div><p class="m">O</p></div>
+<div class="col"><p class="v">966</p><div class="bar" style="--h:657;--i:10"></div><p class="m">N</p></div>
+</div>
+</section>
+
+<section class="s" id="brani" data-th="nero" data-d="11000">
+<p class="eb a1">04 · I top brani</p>
+<h2 class="t r">Le 10 commesse<br>più ascoltate</h2>
+<p class="sm r d1" style="margin:calc(var(--u)*24) 0 calc(var(--u)*40)">Classifica per fatturato gen–nov. Gli «ascolti» sono le ore.</p>
+<div class="row t10 r d1"><p class="rn">1 · Laminazione Sottile · BI T&amp;M 2026</p><div class="rw"><div class="rb" style="width:calc(var(--u)*520);--i:0"></div><p class="rv">65,3 k€ · 977 h</p></div></div>
+<div class="row t10 r d2"><p class="rn">2 · FBF · Progetto Pocar M365 &amp; Power BI</p><div class="rw"><div class="rb" style="width:calc(var(--u)*446);--i:1"></div><p class="rv">56,0 k€ · 582 h</p></div></div>
+<div class="row t10 r d3"><p class="rn">3 · Laminazione Sottile · Manutenzione BI 2026</p><div class="rw"><div class="rb" style="width:calc(var(--u)*390);--i:2"></div><p class="rv">49,0 k€ · 791 h</p></div></div>
+<div class="row t10 r d4"><p class="rn">4 · SNIE · Importazione E-Distribuzione</p><div class="rw"><div class="rb" style="width:calc(var(--u)*351);--i:3"></div><p class="rv">44,0 k€ · 269 h</p></div></div>
+<div class="row t10 r d5"><p class="rn">5 · Laminazione Sottile · Divisione Laminati Operation</p><div class="rw"><div class="rb" style="width:calc(var(--u)*315);--i:4"></div><p class="rv">39,6 k€ · 520 h</p></div></div>
+<div class="row t10 r d6"><p class="rn">6 · Aruba · Power BI 2026</p><div class="rw"><div class="rb" style="width:calc(var(--u)*311);--i:5"></div><p class="rv">39,1 k€ · 221 h</p></div></div>
+<div class="row t10 r d6"><p class="rn">7 · Laminazione Sottile · Migrazione I2R UK</p><div class="rw"><div class="rb" style="width:calc(var(--u)*239);--i:6"></div><p class="rv">30,0 k€ · 284 h</p></div></div>
+<div class="row t10 r d6"><p class="rn">8 · Laminazione Sottile · Progetto HR Fase 2</p><div class="rw"><div class="rb" style="width:calc(var(--u)*215);--i:7"></div><p class="rv">27,0 k€ · 151 h</p></div></div>
+<div class="row t10 r d6"><p class="rn">9 · Alfa Intes · Power BI</p><div class="rw"><div class="rb" style="width:calc(var(--u)*211);--i:8"></div><p class="rv">26,5 k€ · 448 h</p></div></div>
+<div class="row t10 r d6"><p class="rn">10 · Laminazione Sottile · Divisione Laminati Supply Chain</p><div class="rw"><div class="rb" style="width:calc(var(--u)*184);--i:9"></div><p class="rv">23,1 k€ · 1.283 h</p></div></div>
+<div class="sp"></div>
+<p class="c r d6"><span class="a2">Le prime 10 fanno il 73%</span> del fatturato gen–nov.</p>
+</section>
+
+<section class="s" id="cliente" data-th="lime" data-d="7000">
+<p class="eb">05 · Il dominio più giocato</p>
+<h2 class="h r d1" style="margin-top:calc(var(--u)*60);font-size:calc(var(--u)*340)" data-count="47" data-suf="%">47%</h2>
+<p class="t r d2" style="margin-top:calc(var(--u)*24)">Laminazione Sottile</p>
+<p class="c r d3 mt">4.505 ore su 9.480. Quasi una su due porta il loro nome. Gli altri 23 si dividono il resto.</p>
+<div class="sp"></div>
+<p class="sm r d4" style="font-weight:700">250 k€ fatturati gen–nov: il 46% del totale.</p>
+</section>
+
+<section class="s" id="anno" data-th="lavanda" data-d="9000">
+<p class="eb">06 · L’anno in due righe</p>
+<h2 class="t r" style="margin-bottom:calc(var(--u)*72)">Un anno<br>da squadra</h2>
+<p class="c r d1">Abbiamo costruito report e app, con Power BI e Power Apps. Abbiamo domato refresh, migrato dati e spiegato lo stesso grafico tre volte.</p>
+<p class="c r d2" style="margin-top:calc(var(--u)*40)">E in mezzo a tutto questo, i progetti di R&amp;D, soprattutto sull’AI. Perché un po’ di futuro ogni tanto non guasta.</p>
+<p class="c r d3" style="margin-top:calc(var(--u)*40)">Ognuno ha messo qualcosa di suo: competenza, pazienza e quel pizzico di ironia che salva le call.</p>
+<div class="sp"></div>
+<p class="cover-t r d4" style="font-size:calc(var(--u)*150);color:#2B1B5E">Bravi.<br>Davvero.</p>
+</section>
+
+<section class="s" id="arch1" data-th="nero" data-d="9500">
+<p class="eb a1">07 · Gli archetipi</p>
+<h2 class="t r" style="margin-bottom:calc(var(--u)*54)">Chi è chi<br>(parte uno)</h2>
+<div class="arch r d1"><img src="img/siciliano.jpg" alt="Marco Siciliano"><div><p class="an a1">Il Giocoliere</p><p class="who">Marco Siciliano</p><p class="ev">41 commesse diverse in un anno. Nessuna palla a terra.</p></div></div>
+<div class="arch r d2"><img src="img/rossi.jpg" alt="Claudia Rossi"><div><p class="an a2">Il Metronomo</p><p class="who">Claudia Rossi</p><p class="ev">Tra 63 e 91 ore ogni mese, agosto escluso. Si regolano gli orologi.</p></div></div>
+<div class="arch r d3"><img src="img/aiello.jpg" alt="Dario Aiello"><div><p class="an a3">Il Residente</p><p class="who">Dario Aiello</p><p class="ev">911 ore su Laminazione Sottile. La scrivania, ormai, è lì.</p></div></div>
+<div class="arch r d4"><img src="img/russo.jpg" alt="Antonio Russo"><div><p class="an a4">L’Esploratore</p><p class="who">Antonio Russo</p><p class="ev">Otto progetti di ricerca. Cerca ciò che ancora non esiste.</p></div></div>
+</section>
+
+<section class="s" id="arch2" data-th="viola" data-d="9500">
+<p class="eb a1">08 · Gli archetipi</p>
+<h2 class="t r" style="margin-bottom:calc(var(--u)*50)">Chi è chi<br>(parte due)</h2>
+<div class="g2">
+<div class="mini r d1"><img src="img/guerra.jpg" alt="Alessio Guerra"><p class="an a1">Il Pilastro</p><p class="who">Alessio Guerra</p><p class="ev">Sopra le 90 ore in 8 mesi su 11.</p></div>
+<div class="mini r d2"><img src="img/travaglino.jpg" alt="Giuseppe Travaglino"><p class="an a2">Il Cecchino</p><p class="who">Giuseppe Travaglino</p><p class="ev">Quattro clienti, 950 ore, zero dispersione.</p></div>
+<div class="mini r d3"><img src="img/zannelli.jpg" alt="Lorenzo Zannelli"><p class="an a3">Il Finisher</p><p class="who">Lorenzo Zannelli</p><p class="ev">Da 59 ore a gennaio a 118 a ottobre.</p></div>
+<div class="mini r d4"><img src="img/piccolo.jpg" alt="Elisa Piccolo"><p class="an a4">Il Razzo</p><p class="who">Elisa Piccolo</p><p class="ev">Da 43 ore a gennaio a 102 ad aprile.</p></div>
+<div class="mini r d5"><img src="img/nappi.jpg" alt="Giuseppe Nappi"><p class="an a1">Il Jolly</p><p class="who">Giuseppe Nappi</p><p class="ev">23 commesse, 10 clienti. Chiamalo per tutto.</p></div>
+<div class="mini r d6"><img src="img/rivieccio.jpg" alt="Tommaso Rivieccio"><p class="an a2">Il Diplomatico</p><p class="who">Tommaso Rivieccio</p><p class="ev">9 clienti lavorando al 60%. Il tempo è elastico.</p></div>
+</div>
+</section>
+
+<section class="s" id="premi1" data-th="lime" data-d="9000">
+<p class="eb">09 · Premi speciali</p>
+<h2 class="t r" style="margin-bottom:calc(var(--u)*56)">Menzioni<br>d’onore (1/3)</h2>
+<div class="arch r d1"><img src="img/siciliano.jpg" alt="Marco Siciliano"><div><p class="an m">Commessa più impegnativa ever</p><p class="who">Marco Siciliano</p><p class="ev">Ha cambiato casa a settembre. Fatta questa, non ti ferma più nessuno.</p></div></div>
+<div class="arch r d2"><img src="img/russo.jpg" alt="Antonio Russo"><div><p class="an m">The New Piero Angela</p><p class="who">Antonio Russo</p><p class="ev">Talento incredibile nella divulgazione scientifica, soprattutto con i ragazzi delle superiori.</p></div></div>
+<div class="arch r d3"><img src="img/zannelli.jpg" alt="Lorenzo Zannelli"><div><p class="an m">Madrelingua</p><p class="who">Lorenzo Zannelli</p><p class="ev">L’unico al mondo a capire Joshua Connolly quando parla. (Ma comm’ ffa’??)</p></div></div>
+</section>
+
+<section class="s" id="premi2" data-th="corallo" data-d="9000">
+<p class="eb">10 · Premi speciali</p>
+<h2 class="t r" style="margin-bottom:calc(var(--u)*56)">Menzioni<br>d’onore (2/3)</h2>
+<div class="arch r d1"><img src="img/guerra.jpg" alt="Alessio Guerra"><div><p class="an m">Globe Trotter del Team</p><p class="who">Alessio Guerra</p><p class="ev">Tra un viaggio e l’altro attorno al mondo, riesce anche a lavorare.</p></div></div>
+<div class="arch r d2"><img src="img/travaglino.jpg" alt="Giuseppe Travaglino"><div><p class="an m">Eroe (e Santo)</p><p class="who">Giuseppe Travaglino</p><p class="ev">Premio pazienza per l’accollo di Saverio Vigliotti e Michele Musella.</p></div></div>
+<div class="arch r d3"><img src="img/aiello.jpg" alt="Dario Aiello"><div><p class="an m">Largo al Factotum!</p><p class="who">Dario Aiello</p><p class="ev">Nonostante l’età e la calabresità, è sempre sul pezzo.</p></div></div>
+</section>
+
+<section class="s" id="premi3" data-th="lavanda" data-d="11000">
+<p class="eb">11 · Premi speciali</p>
+<h2 class="t r" style="margin-bottom:calc(var(--u)*44)">Menzioni<br>d’onore (3/3)</h2>
+<div class="arch a4 r d1"><img src="img/rivieccio.jpg" alt="Tommaso Rivieccio"><div><p class="an m">È nato Cioccolata!</p><p class="who">Tommaso Rivieccio</p><p class="ev">Riesce a farsi voler bene da tutti i clienti (e anche un po’ da noi…).</p></div></div>
+<div class="arch a4 r d2"><img src="img/rossi.jpg" alt="Claudia Rossi"><div><p class="an m">PopUpTheVolume!</p><p class="who">Claudia Rossi</p><p class="ev">DAX e layout tra una mandorla e una nocciola (rigorosamente veg!). Che il 2027 le porti un paio di cuffie nuove!!</p></div></div>
+<div class="arch a4 r d3"><img src="img/piccolo.jpg" alt="Elisa Piccolo"><div><p class="an m">Gotta Catch ’Em All!</p><p class="who">Elisa Piccolo</p><p class="ev">In quota Next Gen: task e scadenze senza timore (anche troppo senza), al tempo delle cattedrali…</p></div></div>
+<div class="arch a4 r d4"><img src="img/nappi.jpg" alt="Giuseppe Nappi"><div><p class="an m">Highlander!</p><p class="who">Giuseppe Nappi</p><p class="ev">Marmitta rumorosa dell’anno! È sopravvissuto al check PowerApps con l’Ing. Settembre.</p></div></div>
+</section>
+
+<section class="s" id="mood" data-th="petrolio" data-d="9000">
+<p class="eb a1">12 · Audio aura</p>
+<h2 class="t r" style="margin-bottom:calc(var(--u)*64)">Il mood<br>dell’anno</h2>
+<p class="adj a1 r d1">Costanti.</p><p class="adjl r d1">Da 801 a 991 ore al mese, senza strappi.</p>
+<p class="adj a2 r d2">Trasversali.</p><p class="adjl r d2">91 commesse: Power BI, M365, ricerca, migrazioni.</p>
+<p class="adj a3 r d3">In crescita.</p><p class="adjl r d3">Cresce il fatturato e crescono le competenze: da Power BI a Power Apps, fino all’AI.</p>
+<div class="sp"></div>
+<p class="pill a4 r d4" style="align-self:flex-start">Colonna sonora</p>
+<p class="c r d4" style="margin-top:calc(var(--u)*20)">«Heroes», David Bowie</p>
+</section>
+
+<section class="s fin" id="finale" data-th="viola" data-d="0">
+<p class="eb a1 r">13 · La card da condividere</p>
+<h2 class="t r d1">IT Application<br>Wrapped 2026</h2>
+<div class="grid r d3" style="margin-top:calc(var(--u)*72)">
+<div class="stat"><p class="n a1" data-count="9480">9.480</p><p class="l">ore a timesheet</p></div>
+<div class="stat"><p class="n a1" data-pre="~" data-count="570" data-suf=" k€">~570 k€</p><p class="l">fatturato gen–dic</p></div>
+<div class="stat"><p class="n a1" data-count="91">91</p><p class="l">commesse</p></div>
+<div class="stat"><p class="n a1" data-count="24">24</p><p class="l">clienti</p></div>
+</div>
+<div class="sp"></div>
+<div class="faces r d4">
+<img src="img/guerra.jpg" alt="Alessio Guerra"><img src="img/russo.jpg" alt="Antonio Russo"><img src="img/rossi.jpg" alt="Claudia Rossi"><img src="img/aiello.jpg" alt="Dario Aiello"><img src="img/piccolo.jpg" alt="Elisa Piccolo"><img src="img/pinelli.jpg" alt="Gianluca Pinelli"><img src="img/nappi.jpg" alt="Giuseppe Nappi"><img src="img/travaglino.jpg" alt="Giuseppe Travaglino"><img src="img/zannelli.jpg" alt="Lorenzo Zannelli"><img src="img/siciliano.jpg" alt="Marco Siciliano"><img src="img/rivieccio.jpg" alt="Tommaso Rivieccio">
+</div>
+<p class="c r d5" style="font-size:calc(var(--u)*40);margin-top:calc(var(--u)*32)">È stato un anno incredibile: grazie a tutti voi per l’impegno, la competenza, le risate e la serietà dimostrate. Il meglio deve ancora arrivare!</p>
+<p class="fsign r d6" style="margin-top:calc(var(--u)*20)">Pinellus</p>
+<div class="shr r d6">
+<button class="btn js-share" type="button">Condividi</button>
+<a class="btn js-wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+<button class="btn gh" id="again" type="button">Rivedi</button>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.s')),N=slides.length,stage=document.getElementById('stage'),prog=document.getElementById('prog');
+var idx=0,elapsed=0,paused=false,last=0,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var segs=slides.map(function(){var s=document.createElement('div');s.className='seg';s.innerHTML='<i></i>';prog.appendChild(s);return s.firstChild});
+
+function fmt(v,dec){var p=v.toFixed(dec).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return p.join(',')}
+function countUp(sec){
+  [].forEach.call(sec.querySelectorAll('[data-count]'),function(el){
+    var to=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||'0',10),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+    var final=pre+fmt(to,dec)+suf;
+    if(reduce){el.textContent=final;return}
+    var t0=performance.now(),dur=900;
+    (function tick(n){var p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(to*e,dec)+suf;if(p<1&&sec.classList.contains('active'))requestAnimationFrame(tick);else el.textContent=final})(t0);
+  });
+}
+function dur(i){var d=parseInt(slides[i].dataset.d,10);return d>0?d:Infinity}
+function go(n){
+  if(n<0||n>=N||n===idx&&slides[idx].classList.contains('active'))return;
+  idx=n;elapsed=0;
+  slides.forEach(function(s,i){s.classList.toggle('active',i===n);s.classList.toggle('past',i<n)});
+  segs.forEach(function(s,i){s.style.width=i<n?'100%':'0'});
+  countUp(slides[n]);
+  try{history.replaceState(null,'','#'+slides[n].id)}catch(e){}
+}
+function next(){go(idx+1)}function prev(){go(idx-1)}
+
+function loop(now){
+  var dt=now-last;last=now;
+  if(!paused&&!reduce&&document.visibilityState==='visible'){
+    elapsed+=Math.min(dt,100);var d=dur(idx);
+    if(d===Infinity){segs[idx].style.width='100%'}
+    else{segs[idx].style.width=Math.min(100,elapsed/d*100)+'%';if(elapsed>=d)next()}
+  }else if(reduce){segs[idx].style.width='100%'}
+  requestAnimationFrame(loop);
+}
+
+var sx=0,sy=0,st=0;
+stage.addEventListener('pointerdown',function(e){if(e.target.closest('button,a'))return;paused=true;sx=e.clientX;sy=e.clientY;st=performance.now();music.start()});
+stage.addEventListener('pointerup',function(e){
+  if(e.target.closest('button,a'))return;paused=false;
+  var dx=e.clientX-sx,dy=e.clientY-sy,held=performance.now()-st;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();return}
+  if(held<300&&Math.abs(dx)<20&&Math.abs(dy)<20){var r=stage.getBoundingClientRect();(e.clientX-r.left)<r.width*.3?prev():next()}
+});
+stage.addEventListener('pointercancel',function(){paused=false});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();music.start()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+  else if(e.key==='m'||e.key==='M'){music.toggle()}
+});
+document.getElementById('again').addEventListener('click',function(){go(0)});
+
+/* Musica: file musica.mp3 (in loop, parte al primo tocco); se non si carica, ripiega su un loop sintetizzato nel browser. */
+var music=(function(){
+  var ac,master,lp,noise,muted=false,started=false,nextT=0,step=0,timer;
+  var aud=null,mode='';
+  var EIGHTH=60/104/2,TOP=0.26;
+  var CH=[{r:110,n:[440,523.25,659.25]},{r:87.31,n:[349.23,440,523.25]},{r:130.81,n:[523.25,659.25,783.99]},{r:98,n:[493.88,587.33,783.99]}];
+  var ARP=[0,1,2,1,0,1,2,1];
+  function tone(type,f,t,len,g){var o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.value=f;a.gain.setValueAtTime(0.0001,t);a.gain.exponentialRampToValueAtTime(g,t+0.015);a.gain.exponentialRampToValueAtTime(0.0001,t+len);o.connect(a);a.connect(master);o.start(t);o.stop(t+len+0.05)}
+  function kick(t){var o=ac.createOscillator(),a=ac.createGain();o.type='sine';o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+0.13);a.gain.setValueAtTime(0.9,t);a.gain.exponentialRampToValueAtTime(0.0001,t+0.2);o.connect(a);a.connect(master);o.start(t);o.stop(t+0.22)}
+  function nz(t,len,g,type,f){var s=ac.createBufferSource(),fl=ac.createBiquadFilter(),a=ac.createGain();s.buffer=noise;fl.type=type;fl.frequency.value=f;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(0.0001,t+len);s.connect(fl);fl.connect(a);a.connect(master);s.start(t);s.stop(t+len+0.02)}
+  function play(n,t){
+    var bar=Math.floor(n/8)%4,s=n%8,c=CH[bar];
+    tone('triangle',c.n[ARP[s]],t,EIGHTH*1.6,0.30);
+    if(s%2===0)tone('sine',c.n[ARP[s]]*2,t,EIGHTH,0.06);
+    if(s===0||s===4)tone('sine',c.r,t,EIGHTH*3.4,0.85);
+    if(s===3||s===7)tone('sine',c.r*2,t,EIGHTH*0.9,0.4);
+    if(s%2===0)kick(t);
+    if(s===2||s===6)nz(t,0.12,0.22,'bandpass',1700);
+    if(s%2===1)nz(t,0.05,0.10,'highpass',7000);
+    if(s===0){c.n.forEach(function(f){var o=ac.createOscillator(),a=ac.createGain();o.type='sine';o.frequency.value=f/2;a.gain.setValueAtTime(0.0001,t);a.gain.linearRampToValueAtTime(0.07,t+0.5);a.gain.linearRampToValueAtTime(0.0001,t+EIGHTH*8);o.connect(a);a.connect(master);o.start(t);o.stop(t+EIGHTH*8+0.1)})}
+  }
+  function sched(){while(nextT<ac.currentTime+0.2){play(step,nextT);nextT+=EIGHTH;step++}}
+  function label(){var b=document.getElementById('mute');b.setAttribute('aria-pressed',String(!muted&&started));document.getElementById('mlabel').textContent=(!muted&&started)?'Musica on':'Musica off';document.getElementById('wave').style.display=(!muted&&started)?'':'none'}
+  function start(){
+    if(started||muted||mode==='try')return;
+    mode='try';
+    try{
+      aud=new Audio('musica.mp3');aud.loop=true;aud.volume=0.85;aud.preload='auto';
+      aud.addEventListener('error',function(){if(!started){mode='synth';synthStart()}});
+      var pr=aud.play();
+      if(pr&&pr.then)pr.then(function(){mode='aud';started=true;label()},function(){mode='synth';synthStart()});
+      else{mode='aud';started=true;label()}
+    }catch(e){mode='synth';synthStart()}
+  }
+  function synthStart(){
+    if(started||muted)return;
+    try{
+      ac=new (window.AudioContext||window.webkitAudioContext)();
+      master=ac.createGain();master.gain.value=0;lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
+      master.connect(lp);lp.connect(ac.destination);
+      var len=ac.sampleRate*0.3,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;noise=buf;
+      master.gain.linearRampToValueAtTime(TOP,ac.currentTime+1.5);
+      nextT=ac.currentTime+0.1;step=0;timer=setInterval(sched,30);started=true;
+      if(ac.state==='suspended')ac.resume();
+    }catch(e){started=false}
+    label();
+  }
+  function toggle(){
+    if(mode==='aud'){muted=!muted;try{muted?aud.pause():aud.play()}catch(e){}label();return}
+    if(!started){muted=false;start();return}
+    muted=!muted;
+    master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.linearRampToValueAtTime(muted?0:TOP,ac.currentTime+0.4);
+    label();
+  }
+  document.addEventListener('visibilitychange',function(){if(mode==='aud'){try{document.visibilityState==='hidden'?aud.pause():(!muted&&aud.play())}catch(e){}return}if(!ac)return;if(document.visibilityState==='hidden')ac.suspend();else if(!muted)ac.resume()});
+  document.getElementById('mute').addEventListener('click',function(e){e.stopPropagation();toggle()});
+  document.getElementById('mute').addEventListener('pointerdown',function(e){e.stopPropagation()});
+  label();
+  return{start:start,toggle:toggle};
+})();
+
+/* Condivisione: imposta SHARE_URL con l'indirizzo pubblico quando la pagina sarà online. */
+var SHARE_URL='https://pinellus.github.io/wrapped-2026/',SHARE_TXT='IT Application Wrapped 2026: il nostro anno in 60 secondi';
+function shareLink(){return SHARE_URL||location.href.split('#')[0]}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;setTimeout(function(){t.textContent=''},3500)}
+function curLink(){return shareLink()+'#'+slides[Math.max(idx,0)].id}
+[].forEach.call(document.querySelectorAll('.js-share'),function(b){
+  b.addEventListener('pointerdown',function(e){e.stopPropagation()});
+  b.addEventListener('click',function(e){
+    e.stopPropagation();var u=curLink();
+    if(navigator.share){navigator.share({title:'IT Application Wrapped 2026',text:SHARE_TXT,url:u}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('Link copiato')},function(){toast(u)})}
+    else toast(u);
+  });
+});
+[].forEach.call(document.querySelectorAll('.js-wa'),function(a){
+  a.addEventListener('pointerdown',function(e){e.stopPropagation()});
+  a.addEventListener('click',function(e){e.stopPropagation();this.href='https://wa.me/?text='+encodeURIComponent(SHARE_TXT+' '+curLink())});
+});
+var h=(location.hash||'').slice(1),hi=slides.findIndex(function(s){return s.id===h});
+if(hi>0){slides[0].classList.remove('active');idx=-1;go(hi)}else{countUp(slides[0])}
+requestAnimationFrame(function(t){last=t;loop(t)});
+})();
+</script>
+</body>
+</html>
