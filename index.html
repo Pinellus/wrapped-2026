@@ -135,7 +135,7 @@ a.btn{text-decoration:none;display:inline-block}
 <div class="tools"><button class="mute js-share" type="button" aria-label="Condividi questa card come immagine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span>Condividi</span></button></div>
 <p class="toast gt" id="toast" role="status" aria-live="polite"></p>
 <div class="go" id="go"><h2>IT Application<br>Wrapped 2026</h2><p>Il nostro anno, con la colonna sonora.</p><button type="button" id="gobtn">▶ Tocca per iniziare</button></div>
-<section class="s active" id="cover" data-th="viola" data-d="7000">
+<section class="s active" id="cover" data-th="viola" data-d="12000">
 <div class="blob b1"></div><div class="blob b2"></div>
 <p class="eb a1 r">BU IT Application · 2026</p>
 <h1 class="cover-t r d1">Team<br>Wrapped<br><span class="a1">2026</span></h1>
@@ -327,7 +327,7 @@ function next(){go(idx+1)}function prev(){go(idx-1)}
 
 function loop(now){
   var dt=now-last;last=now;
-  if(!paused&&!reduce&&document.visibilityState==='visible'){
+  if(!paused&&!reduce&&document.visibilityState==='visible'&&document.getElementById('go').classList.contains('off')){
     elapsed+=Math.min(dt,100);var d=dur(idx);
     if(d===Infinity){segs[idx].style.width='100%'}
     else{segs[idx].style.width=Math.min(100,elapsed/d*100)+'%';if(elapsed>=d)next()}
