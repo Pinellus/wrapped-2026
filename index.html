@@ -115,6 +115,7 @@ a.btn{text-decoration:none;display:inline-block}
 #ytbox{position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none;z-index:-1;overflow:hidden}
 .tools{position:absolute;z-index:6;top:calc(100cqw/1080*84);left:calc(100cqw/1080*40);display:flex;gap:calc(100cqw/1080*12)}
 .tools .mute{position:static;text-decoration:none}
+.go{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(100cqw/1080*36);background:rgba(18,14,30,.88);backdrop-filter:blur(10px);color:#fff;text-align:center;padding:0 calc(100cqw/1080*80)}.go.off{display:none}.go h2{margin:0;font-size:calc(100cqw/1080*76);line-height:1.05}.go p{margin:0;font-size:calc(100cqw/1080*34);opacity:.85}.go button{font:inherit;font-weight:800;font-size:calc(100cqw/1080*40);color:#1b1230;background:#fff;border:0;border-radius:999px;padding:calc(100cqw/1080*30) calc(100cqw/1080*80);cursor:pointer}
 .toast.gt{position:absolute;left:0;right:0;bottom:calc(100cqw/1080*40);text-align:center;margin:0;z-index:7;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 /* chrome */
 .prog{position:absolute;z-index:5;top:calc(100cqw/1080*56);left:calc(100cqw/1080*40);right:calc(100cqw/1080*40);display:flex;gap:calc(100cqw/1080*8);pointer-events:none}
@@ -133,6 +134,7 @@ a.btn{text-decoration:none;display:inline-block}
 
 <div class="tools"><button class="mute js-share" type="button" aria-label="Condividi questa card come immagine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span>Condividi</span></button></div>
 <p class="toast gt" id="toast" role="status" aria-live="polite"></p>
+<div class="go" id="go"><h2>IT Application<br>Wrapped 2026</h2><p>Il nostro anno, con la colonna sonora.</p><button type="button" id="gobtn">▶ Tocca per iniziare</button></div>
 <section class="s active" id="cover" data-th="viola" data-d="7000">
 <div class="blob b1"></div><div class="blob b2"></div>
 <p class="eb a1 r">BU IT Application · 2026</p>
@@ -374,7 +376,7 @@ var music=(function(){
   function label(){var b=document.getElementById('mute');b.setAttribute('aria-pressed',String(!muted&&started));document.getElementById('mlabel').textContent=(!muted&&started)?'Musica on':'Musica off';document.getElementById('wave').style.display=(!muted&&started)?'':'none'}
   function ensureAud(){
     if(!aud){aud=new Audio('musica.mp3');aud.loop=true;aud.volume=0.85;aud.preload='auto';
-      aud.addEventListener('error',function(){if(!started){mode='synth';synthStart()}})}
+      aud.addEventListener('error',function(){try{toast('Audio non caricato (musica.mp3 mancante?)')}catch(e){}if(!started){mode='synth';synthStart()}})}
     return aud;
   }
   function tryAud(){
@@ -418,7 +420,10 @@ var music=(function(){
   document.getElementById('mute').addEventListener('click',function(e){e.stopPropagation();toggle()});
   document.getElementById('mute').addEventListener('pointerdown',function(e){e.stopPropagation()});
   ['click','touchend','pointerup','keydown'].forEach(function(ev){document.addEventListener(ev,function(){start()},{passive:true})});
-  tryAud();
+  (function(){var g=document.getElementById('go'),b=document.getElementById('gobtn');
+    ['pointerdown','pointerup','touchstart','touchend','mousedown','mouseup'].forEach(function(ev){g.addEventListener(ev,function(e){e.stopPropagation()})});
+    g.addEventListener('click',function(e){e.stopPropagation();muted=false;if(mode==='synth')synthStart();else tryAud();g.classList.add('off')});
+  })();
   label();
   return{start:start,toggle:toggle};
 })();
