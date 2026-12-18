@@ -131,7 +131,7 @@ a.btn{text-decoration:none;display:inline-block}
 <span id="mlabel">Musica</span>
 </button>
 
-<div class="tools"><button class="mute js-share" type="button" aria-label="Condividi questa card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span>Condividi</span></button><a class="mute js-wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Condividi su WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a></div>
+<div class="tools"><button class="mute js-share" type="button" aria-label="Condividi questa card come immagine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span>Condividi</span></button></div>
 <p class="toast gt" id="toast" role="status" aria-live="polite"></p>
 <section class="s active" id="cover" data-th="viola" data-d="7000">
 <div class="blob b1"></div><div class="blob b2"></div>
@@ -291,9 +291,7 @@ a.btn{text-decoration:none;display:inline-block}
 <p class="c r d5" style="font-size:calc(var(--u)*40);margin-top:calc(var(--u)*32)">È stato un anno incredibile: grazie a tutti voi per l’impegno, la competenza, le risate e la serietà dimostrate. Il meglio deve ancora arrivare!</p>
 <p class="fsign r d6" style="margin-top:calc(var(--u)*20)">Pinellus</p>
 <div class="shr r d6">
-<button class="btn js-share" type="button">Condividi</button>
-<a class="btn js-wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
-<button class="btn gh" id="again" type="button">Rivedi</button>
+<button class="btn" id="again" type="button">Rivedi</button>
 </div>
 </section>
 </main>
@@ -418,18 +416,22 @@ var SHARE_URL='https://pinellus.github.io/wrapped-2026/',SHARE_TXT='IT Applicati
 function shareLink(){return SHARE_URL||location.href.split('#')[0]}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;setTimeout(function(){t.textContent=''},3500)}
 function curLink(){return shareLink()+'#'+slides[Math.max(idx,0)].id}
+function shareCard(){
+  var id=slides[Math.max(idx,0)].id,u=curLink();
+  fetch('share/'+id+'.png').then(function(r){if(!r.ok)throw new Error('no image');return r.blob()}).then(function(b){
+    var f=new File([b],'wrapped-2026-'+id+'.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:'IT Application Wrapped 2026',text:SHARE_TXT+' '+u})}
+    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+    toast('Immagine salvata: ora puoi pubblicarla sui social');
+  }).catch(function(e){
+    if(e&&e.name==='AbortError')return;
+    if(navigator.share){navigator.share({title:'IT Application Wrapped 2026',text:SHARE_TXT,url:u}).catch(function(){})}
+    else toast('Immagine non disponibile');
+  });
+}
 [].forEach.call(document.querySelectorAll('.js-share'),function(b){
   b.addEventListener('pointerdown',function(e){e.stopPropagation()});
-  b.addEventListener('click',function(e){
-    e.stopPropagation();var u=curLink();
-    if(navigator.share){navigator.share({title:'IT Application Wrapped 2026',text:SHARE_TXT,url:u}).catch(function(){})}
-    else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('Link copiato')},function(){toast(u)})}
-    else toast(u);
-  });
-});
-[].forEach.call(document.querySelectorAll('.js-wa'),function(a){
-  a.addEventListener('pointerdown',function(e){e.stopPropagation()});
-  a.addEventListener('click',function(e){e.stopPropagation();this.href='https://wa.me/?text='+encodeURIComponent(SHARE_TXT+' '+curLink())});
+  b.addEventListener('click',function(e){e.stopPropagation();shareCard()});
 });
 var h=(location.hash||'').slice(1),hi=slides.findIndex(function(s){return s.id===h});
 if(hi>0){slides[0].classList.remove('active');idx=-1;go(hi)}else{countUp(slides[0])}
